@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from 'react';
 import { api } from '../api';
 
@@ -9,72 +10,377 @@ export default function Prediction() {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
-  const [sent, setSent] = useState(false);
+  const [alert, setAlert] = useState(null);
 
+  // Retrieve real products from the backend
   useEffect(() => {
-    api('/products').then(setProducts)
+    api('/products')
+      .then(data => setProducts(data.products))
       .catch(e => setError(e.message));
   }, []);
 
+  // Generate stockout prediction
   async function predict(e) {
     e.preventDefault();
-    const p = products.find(x => x.id === id);
-    if (!p) return;
-    setBusy(true); setError(''); setResult(null);
-    setHistory([]); setMessage(''); setSent(false);
-    try {
-      setHistory(await api(`/products/${encodeURIComponent(id)}/history`));
-      setResult(await api('/predict', {
-        store_id: p.store_id, product_id: p.product_id
-      }));
-    } catch (e) { setError(e.message); }
-    finally { setBusy(false); }
-  }
 
-  async function alertManager() {
-    if (!window.confirm('Approve sending this alert?')) return;
-    setBusy(true); setError('');
+    setBusy(true);
+    setError('');
+    setResult(null);
+    setHistory([]);
+    setMessage('');
+    setAlert(null);
+
     try {
-      const r = await api('/alerts', {
-        prediction_id: result.prediction_id, approved: true
+      const historyData = await api(
+        `/products/${id}/history`
+      );
+
+      setHistory(historyData.history);
+
+      const predictionData = await api('/predict', {
+        product_ref_id: Number(id)
       });
-      setMessage(r.message); setSent(true);
-    } catch (e) { setError(e.message); }
-    finally { setBusy(false); }
+
+      setResult(predictionData);
+
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setBusy(false);
+    }
   }
 
-  return <>
-    <h1>Stockout prediction</h1>
-    <section><form onSubmit={predict}>
-      <label htmlFor="product">Select store and product</label>
-      <select id="product" required value={id} disabled={busy}
-        onChange={e => {
-          setId(e.target.value); setResult(null);
-          setHistory([]); setMessage(''); setSent(false);
-        }}>
-        <option value="">Choose a product</option>
-        {products.map(p => <option key={p.id} value={p.id}>
-          Store {p.store_id} - {p.name}
-        </option>)}
-      </select>
-      <button disabled={!id || busy}>Predict risk</button>
-    </form></section>
-    {busy && <p>Processing...</p>}
-    {error && <p role="alert">{error}</p>}
-    {history.length > 0 && <section><h2>Sales history</h2>
-      <table><thead><tr><th>Date</th><th>Sales</th></tr></thead>
-        <tbody>{history.map(h => <tr key={h.date}>
-          <td>{h.date}</td><td>{h.sale_amount}</td>
-        </tr>)}</tbody>
-      </table></section>}
-    {result && <section><h2>{result.risk} risk</h2>
-      <p>{(result.probability * 100).toFixed(1)}% probability
-        within {result.horizon_days} days</p>
-      <h3>Explanation</h3>
-      <ul>{result.explanation.map((x, i) => <li key={i}>{x}</li>)}</ul>
-      <button disabled={busy || sent || result.risk !== 'High'}
-        onClick={alertManager}>Approve Slack alert</button>
-      <p role="status">{message}</p>
-    </section>}
-  </>;
+  // Create a pending alert
+  async function createAlert() {
+    setBusy(true);
+    setError('');
+    setMessage('');
+
+    try {
+      const alertMessage =
+        `StockGuard AI - High Stockout Risk\n` +
+        `Store: ${result.store_id}\n` +
+        `Product: ${result.product_id}\n` +
+        `Risk Score: ${(result.risk_score * 100).toFixed(2)}%\n` +
+        `Forecast: ${result.forecast_start} to ${result.forecast_end}\n` +
+        `Recommendation: Review inventory and replenishment requirements.`;
+
+      const response = await api('/alerts', {
+        prediction_id: result.prediction_id,
+        message: alertMessage
+      });
+
+      setAlert(response);
+      setMessage('Alert created. Awaiting human approval.');
+
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  // Human approval
+  async function approveAlert() {
+    setBusy(true);
+    setError('');
+
+    try {
+      const response = await api(
+        `/alerts/${alert.alert_id}/approve`,
+        {}
+      );
+
+      setAlert(previous => ({
+        ...previous,
+        ...response
+      }));
+
+      setMessage('Alert approved. Ready to send to Slack.');
+
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  // Human rejection
+  async function rejectAlert() {
+    setBusy(true);
+    setError('');
+
+    try {
+      const response = await api(
+        `/alerts/${alert.alert_id}/reject`,
+        {}
+      );
+
+      setAlert(previous => ({
+        ...previous,
+        ...response
+      }));
+
+      setMessage('Alert rejected. No Slack notification sent.');
+
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  // Send approved alert to Slack
+  async function sendAlert() {
+    setBusy(true);
+    setError('');
+
+    try {
+      const response = await api(
+        `/alerts/${alert.alert_id}/send`,
+        {}
+      );
+
+      setAlert(previous => ({
+        ...previous,
+        ...response
+      }));
+
+      if (response.status === 'sent') {
+        setMessage('Slack notification sent successfully.');
+      } else {
+        setMessage(
+          `Alert delivery status: ${response.status}`
+        );
+      }
+
+    } catch (e) {
+      setError(e.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const unresolvedAlert =
+    alert &&
+    ['pending', 'approved'].includes(alert.status);
+
+  return (
+    <>
+      <h1>Stockout Prediction</h1>
+
+      <p>
+        Predict seven-day stockout risk using historical
+        inventory data and our trained machine learning model.
+      </p>
+
+      <section>
+        <form onSubmit={predict}>
+
+          <label htmlFor="product">
+            Select store and product
+          </label>
+
+          <select
+            id="product"
+            required
+            value={id}
+            disabled={busy || unresolvedAlert}
+            onChange={e => {
+              setId(e.target.value);
+              setResult(null);
+              setHistory([]);
+              setAlert(null);
+              setMessage('');
+              setError('');
+            }}
+          >
+            <option value="">Choose a product</option>
+
+            {products.map(p => (
+              <option key={p.id} value={p.id}>
+                Store {p.store_id} - Product {p.product_id}
+                {' '}(Ref: {p.id})
+              </option>
+            ))}
+          </select>
+
+          <button disabled={!id || busy || unresolvedAlert}>
+            Predict Risk
+          </button>
+
+        </form>
+      </section>
+
+      {busy && <p>Processing...</p>}
+
+      {error && <p role="alert">{error}</p>}
+
+      {/* Prediction results */}
+      {result && (
+        <section>
+
+          <h2>{result.risk_level}</h2>
+
+          <div className="cards">
+
+            <section>
+              Stockout Risk Score
+              <h2>
+                {(result.risk_score * 100).toFixed(2)}%
+              </h2>
+            </section>
+
+            <section>
+              Decision Threshold
+              <h2>
+                {(result.threshold * 100).toFixed(2)}%
+              </h2>
+            </section>
+
+          </div>
+
+          <p>
+            <strong>Model:</strong> {result.model_name}
+          </p>
+
+          <p>
+            <strong>Prediction ID:</strong> {result.prediction_id}
+          </p>
+
+          <p>
+            <strong>Store:</strong> {result.store_id}
+          </p>
+
+          <p>
+            <strong>Product:</strong> {result.product_id}
+          </p>
+
+          <p>
+            <strong>Prediction Date:</strong> {result.prediction_date}
+          </p>
+
+          <p>
+            <strong>Forecast Period:</strong>{' '}
+            {result.forecast_start} to {result.forecast_end}
+          </p>
+
+          <h3>Prediction Decision</h3>
+
+          <p>
+            {result.risk_score >= result.threshold
+              ? 'The model risk score meets or exceeds the decision threshold. This product is classified as high risk.'
+              : 'The model risk score is below the decision threshold.'}
+          </p>
+
+          <p>
+            The risk score is a model output, not a guaranteed
+            probability of a future stockout.
+          </p>
+
+          <h3>Recommended Action</h3>
+
+          <p>
+            {result.prediction === 1
+              ? 'Review inventory availability, recent sales and replenishment requirements.'
+              : 'Continue routine inventory monitoring.'}
+          </p>
+
+          {/* Alert management */}
+          <h3>Slack Alert Management</h3>
+
+          {!alert && (
+            <button
+              disabled={busy || result.prediction !== 1}
+              onClick={createAlert}
+            >
+              Create Slack Alert
+            </button>
+          )}
+
+          {alert && (
+            <>
+              <p>
+                <strong>Alert ID:</strong> {alert.alert_id}
+              </p>
+
+              <p>
+                <strong>Alert Status:</strong>{' '}
+                {alert.status.toUpperCase()}
+              </p>
+
+              {alert.status === 'pending' && (
+                <div>
+                  <button
+                    disabled={busy}
+                    onClick={approveAlert}
+                  >
+                    Approve Alert
+                  </button>
+
+                  {' '}
+
+                  <button
+                    disabled={busy}
+                    onClick={rejectAlert}
+                  >
+                    Reject Alert
+                  </button>
+                </div>
+              )}
+
+              {alert.status === 'approved' && (
+                <button
+                  disabled={busy}
+                  onClick={sendAlert}
+                >
+                  Send to Slack
+                </button>
+              )}
+            </>
+          )}
+
+          <p role="status">{message}</p>
+
+        </section>
+      )}
+
+      {/* Historical sales */}
+      {history.length > 0 && (
+        <section>
+
+          <h2>Historical Sales Data</h2>
+
+          <p>
+            Total historical records: {history.length}
+          </p>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Sales</th>
+                <th>Stockout Hours</th>
+                <th>Stockout</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              {history.map(h => (
+                <tr key={h.dt}>
+                  <td>{h.dt}</td>
+                  <td>{h.sale_amount}</td>
+                  <td>{h.stockout_hours}</td>
+                  <td>
+                    {h.daily_stockout === 1 ? 'Yes' : 'No'}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+
+        </section>
+      )}
+    </>
+  );
 }

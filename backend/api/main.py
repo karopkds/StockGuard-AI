@@ -3,6 +3,7 @@ from backend.database import get_connection
 from pydantic import BaseModel, Field
 import logging
 from backend.agent.agent_service import run_agent
+from fastapi.middleware.cors import CORSMiddleware
 
 from backend.services.alert_service import (
     create_alert,
@@ -23,6 +24,18 @@ app = FastAPI(
     title="StockGuard AI",
     description="Inventory Stockout Prediction API",
     version="1.0.0"
+)
+
+# Allow React frontend to access the backend
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173"
+    ],
+    allow_credentials=False,
+    allow_methods=["GET", "POST"],
+    allow_headers=["*"]
 )
 
 # Prediction request schema

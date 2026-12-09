@@ -1,0 +1,13 @@
+{
+    "total_questions": 20,
+    "correct_routes": 20,
+    "incorrect_routes": 0,
+    "routing_accuracy": 100.0,
+    "product_identification_accuracy": 100.0,
+    "prediction_consistency": 100.0,
+    "knowledge_response_rate": 100.0,
+    "service_errors": 0,
+    "average_response_time_seconds": 1.42,
+    "answer_accuracy": "Pending Manual Review",
+    "source_grounding": "Pending Manual Review"
+}

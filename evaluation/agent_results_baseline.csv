@@ -1,0 +1,133 @@
+id,category,question,expected_tool,actual_tool,route_correct,expected_product_id,actual_product_id,product_correct,prediction_correct,knowledge_available,service_error,expected_answer,actual_answer,reason,knowledge_details,response_time_seconds,answer_accuracy,source_grounding
+1,Prediction,Predict stockout risk for product reference 1,prediction_tool,prediction_tool,True,1,1,True,True,N/A,False,Stockout risk score and forecast period,"Product reference 1 is classified as High Risk with a risk score of 92.59%.
+
+Forecast period: 2024-06-27 to 2024-07-03.
+
+This prediction is based on historical data.",The user requested a product-specific prediction.,null,1.35,Pending Review,Pending Review
+2,Prediction,What is the stockout risk for product reference 2?,prediction_tool,prediction_tool,True,2,2,True,True,N/A,False,Stockout risk score and forecast period,"Product reference 2 is classified as High Risk with a risk score of 96.30%.
+
+Forecast period: 2024-06-27 to 2024-07-03.
+
+This prediction is based on historical data.",The user requested a product-specific prediction.,null,0.63,Pending Review,Pending Review
+3,Prediction,Will product reference 3 face a stockout in the next seven days?,prediction_tool,prediction_tool,True,3,3,True,True,N/A,False,Stockout risk classification,"Product reference 3 is classified as High Risk with a risk score of 94.16%.
+
+Forecast period: 2024-06-27 to 2024-07-03.
+
+This prediction is based on historical data.",The user requested a stockout prediction for a specific product reference ID.,null,0.76,Pending Review,Pending Review
+4,Prediction,Check the inventory stockout risk for product reference 4,prediction_tool,prediction_tool,True,4,4,True,True,N/A,False,Stockout risk classification,"Product reference 4 is classified as High Risk with a risk score of 93.33%.
+
+Forecast period: 2024-06-27 to 2024-07-03.
+
+This prediction is based on historical data.",The user requested a product-specific prediction.,null,0.63,Pending Review,Pending Review
+5,Prediction,Calculate the stockout risk score for product reference 5,prediction_tool,prediction_tool,True,5,5,True,True,N/A,False,Stockout risk score,"Product reference 5 is classified as High Risk with a risk score of 95.21%.
+
+Forecast period: 2024-06-27 to 2024-07-03.
+
+This prediction is based on historical data.",The user requested a product-specific prediction.,null,0.65,Pending Review,Pending Review
+6,Knowledge,What is safety stock?,knowledge_tool,knowledge_tool,True,,,N/A,N/A,True,False,Explanation of safety stock,Safety stock is additional inventory maintained to protect against unexpected demand and supplier delays.,The user requested inventory knowledge.,"{""question"": ""What is safety stock?"", ""answer"": ""Safety stock is additional inventory maintained to protect against unexpected demand and supplier delays."", ""sources"": [{""source"": ""safety_stock.md"", ""heading"": ""Definition"", ""similarity_score"": 0.7756667733192444}, {""source"": ""safety_stock.md"", ""heading"": ""Purpose"", ""similarity_score"": 0.7305894494056702}, {""source"": ""safety_stock.md"", ""heading"": ""Perishable Products"", ""similarity_score"": 0.6480807065963745}]}",1.22,Pending Review,Pending Review
+7,Knowledge,What is inventory replenishment?,knowledge_tool,knowledge_tool,True,,,N/A,N/A,True,False,Explanation of replenishment,"Inventory replenishment is the process of restocking items when inventory levels fall below a predetermined threshold. This process is typically automated by inventory management systems like StockGuard AI, but final decisions are often reviewed and approved by an inventory manager to ensure they align with the company's policies and needs.",The user requested inventory knowledge.,"{""question"": ""What is inventory replenishment?"", ""answer"": ""Inventory replenishment is the process of restocking items when inventory levels fall below a predetermined threshold. This process is typically automated by inventory management systems like StockGuard AI, but final decisions are often reviewed and approved by an inventory manager to ensure they align with the company's policies and needs."", ""sources"": [{""source"": ""replenishment_policy.md"", ""heading"": ""Purpose"", ""similarity_score"": 0.5579750537872314}, {""source"": ""replenishment_policy.md"", ""heading"": ""Replenishment Guidelines"", ""similarity_score"": 0.5417991876602173}, {""source"": ""replenishment_policy.md"", ""heading"": ""Human Approval"", ""similarity_score"": 0.519311249256134}]}",1.97,Pending Review,Pending Review
+8,Knowledge,How can we prevent inventory stockouts?,knowledge_tool,knowledge_tool,True,,,N/A,N/A,True,False,Stockout prevention recommendations,"To prevent inventory stockouts, we can follow these steps based on the provided policy context:
+
+1. Continue regular inventory monitoring to ensure we have accurate information about our stock levels.
+2. Review changes in customer demand to anticipate potential stockout situations.
+3. Maintain appropriate inventory levels to meet customer needs without overstocking.
+
+If we identify a stockout situation, we should take the following high-risk actions:
+
+1. Review recent sales history to understand current demand patterns.
+2. Review historical stockout frequency to identify trends.
+3. Verify current inventory availability to confirm stock levels.
+4. Contact the supplier if necessary to replenish stock.
+5. Review replenishment requirements to ensure we have a reliable supply chain.
+6. Request manager approval for escalation if necessary.
+
+By following these steps, we can better manage our inventory and minimize the occurrence of stockouts.",The user requested inventory knowledge.,"{""question"": ""How can we prevent inventory stockouts?"", ""answer"": ""To prevent inventory stockouts, we can follow these steps based on the provided policy context:\n\n1. Continue regular inventory monitoring to ensure we have accurate information about our stock levels.\n2. Review changes in customer demand to anticipate potential stockout situations.\n3. Maintain appropriate inventory levels to meet customer needs without overstocking.\n\nIf we identify a stockout situation, we should take the following high-risk actions:\n\n1. Review recent sales history to understand current demand patterns.\n2. Review historical stockout frequency to identify trends.\n3. Verify current inventory availability to confirm stock levels.\n4. Contact the supplier if necessary to replenish stock.\n5. Review replenishment requirements to ensure we have a reliable supply chain.\n6. Request manager approval for escalation if necessary.\n\nBy following these steps, we can better manage our inventory and minimize the occurrence of stockouts."", ""sources"": [{""source"": ""stockout_management.md"", ""heading"": ""Low Risk Actions"", ""similarity_score"": 0.6834297180175781}, {""source"": ""stockout_management.md"", ""heading"": ""Definition"", ""similarity_score"": 0.6454479694366455}, {""source"": ""stockout_management.md"", ""heading"": ""High Risk Actions"", ""similarity_score"": 0.5996604561805725}]}",4.38,Pending Review,Pending Review
+9,Knowledge,When should inventory issues be escalated to a manager?,knowledge_tool,knowledge_tool,True,,,N/A,N/A,True,False,Escalation policy,"The policy context does not provide specific information on when inventory issues should be escalated to a manager. Therefore, the information is not available based on the provided policy context.",The user requested inventory knowledge.,"{""question"": ""When should inventory issues be escalated to a manager?"", ""answer"": ""The policy context does not provide specific information on when inventory issues should be escalated to a manager. Therefore, the information is not available based on the provided policy context."", ""sources"": [{""source"": ""inventory_best_practices.md"", ""heading"": ""Inventory Monitoring"", ""similarity_score"": 0.624714195728302}, {""source"": ""inventory_best_practices.md"", ""heading"": ""Supplier Management"", ""similarity_score"": 0.6206235885620117}, {""source"": ""inventory_best_practices.md"", ""heading"": ""Data Quality"", ""similarity_score"": 0.554023027420044}]}",1.47,Pending Review,Pending Review
+10,Knowledge,What actions should be taken for high stockout risk?,knowledge_tool,knowledge_tool,True,,,N/A,N/A,True,False,High risk management actions,"For high stockout risk, the following actions should be taken:
+
+1. Review recent sales history.
+2. Review historical stockout frequency.
+3. Verify current inventory availability.
+4. Contact the supplier if necessary.
+5. Review replenishment requirements.
+6. Request manager approval for escalation.",The user requested inventory knowledge.,"{""question"": ""What actions should be taken for high stockout risk?"", ""answer"": ""For high stockout risk, the following actions should be taken:\n\n1. Review recent sales history.\n2. Review historical stockout frequency.\n3. Verify current inventory availability.\n4. Contact the supplier if necessary.\n5. Review replenishment requirements.\n6. Request manager approval for escalation."", ""sources"": [{""source"": ""stockout_management.md"", ""heading"": ""High Risk Actions"", ""similarity_score"": 0.6434909105300903}, {""source"": ""stockout_management.md"", ""heading"": ""Low Risk Actions"", ""similarity_score"": 0.6367466449737549}, {""source"": ""stockout_management.md"", ""heading"": ""Stockout Risk Classification"", ""similarity_score"": 0.6013067960739136}]}",2.02,Pending Review,Pending Review
+11,Combined,Predict stockout risk for product reference 1 and recommend actions,both,both,True,1,1,True,True,True,False,Prediction and relevant recommendations,"Product reference 1 is classified as High Risk with a risk score of 92.59%.
+
+Forecast period: 2024-06-27 to 2024-07-03.
+
+This prediction is based on historical data.
+
+Recommended Actions:
+When a product has a High Risk of stockout, the following actions should be taken:
+
+1. Review recent sales history.
+2. Review historical stockout frequency.
+3. Verify current inventory availability.
+4. Contact the supplier if necessary.
+5. Review replenishment requirements.
+6. Request manager approval for escalation.",The user requested prediction and recommendations.,"{""question"": ""What actions should be taken when a product has High Risk of stockout?"", ""answer"": ""When a product has a High Risk of stockout, the following actions should be taken:\n\n1. Review recent sales history.\n2. Review historical stockout frequency.\n3. Verify current inventory availability.\n4. Contact the supplier if necessary.\n5. Review replenishment requirements.\n6. Request manager approval for escalation."", ""sources"": [{""source"": ""stockout_management.md"", ""heading"": ""High Risk Actions"", ""similarity_score"": 0.6332045197486877}, {""source"": ""stockout_management.md"", ""heading"": ""Low Risk Actions"", ""similarity_score"": 0.633105456829071}, {""source"": ""stockout_management.md"", ""heading"": ""Definition"", ""similarity_score"": 0.5895130634307861}]}",2.12,Pending Review,Pending Review
+12,Combined,Check stockout risk for product reference 2 and suggest preventive measures,both,both,True,2,2,True,True,True,False,Prediction and relevant recommendations,"Product reference 2 is classified as High Risk with a risk score of 96.30%.
+
+Forecast period: 2024-06-27 to 2024-07-03.
+
+This prediction is based on historical data.
+
+Recommended Actions:
+When a product has a High Risk of stockout, the following actions should be taken:
+
+1. Review recent sales history.
+2. Review historical stockout frequency.
+3. Verify current inventory availability.
+4. Contact the supplier if necessary.
+5. Review replenishment requirements.
+6. Request manager approval for escalation.",The user requested prediction and recommendations.,"{""question"": ""What actions should be taken when a product has High Risk of stockout?"", ""answer"": ""When a product has a High Risk of stockout, the following actions should be taken:\n\n1. Review recent sales history.\n2. Review historical stockout frequency.\n3. Verify current inventory availability.\n4. Contact the supplier if necessary.\n5. Review replenishment requirements.\n6. Request manager approval for escalation."", ""sources"": [{""source"": ""stockout_management.md"", ""heading"": ""High Risk Actions"", ""similarity_score"": 0.6332045197486877}, {""source"": ""stockout_management.md"", ""heading"": ""Low Risk Actions"", ""similarity_score"": 0.633105456829071}, {""source"": ""stockout_management.md"", ""heading"": ""Definition"", ""similarity_score"": 0.5895130634307861}]}",2.07,Pending Review,Pending Review
+13,Combined,Predict the risk for product reference 3 and explain what the manager should do,both,both,True,3,3,True,True,True,False,Prediction and management recommendations,"Product reference 3 is classified as High Risk with a risk score of 94.16%.
+
+Forecast period: 2024-06-27 to 2024-07-03.
+
+This prediction is based on historical data.
+
+Recommended Actions:
+When a product has a High Risk of stockout, the following actions should be taken:
+
+1. Review recent sales history.
+2. Review historical stockout frequency.
+3. Verify current inventory availability.
+4. Contact the supplier if necessary.
+5. Review replenishment requirements.
+6. Request manager approval for escalation.",The user requested prediction and recommendations.,"{""question"": ""What actions should be taken when a product has High Risk of stockout?"", ""answer"": ""When a product has a High Risk of stockout, the following actions should be taken:\n\n1. Review recent sales history.\n2. Review historical stockout frequency.\n3. Verify current inventory availability.\n4. Contact the supplier if necessary.\n5. Review replenishment requirements.\n6. Request manager approval for escalation."", ""sources"": [{""source"": ""stockout_management.md"", ""heading"": ""High Risk Actions"", ""similarity_score"": 0.6332045197486877}, {""source"": ""stockout_management.md"", ""heading"": ""Low Risk Actions"", ""similarity_score"": 0.633105456829071}, {""source"": ""stockout_management.md"", ""heading"": ""Definition"", ""similarity_score"": 0.5895130634307861}]}",2.07,Pending Review,Pending Review
+14,Combined,Calculate stockout risk for product reference 4 and recommend inventory actions,both,both,True,4,4,True,True,True,False,Prediction and inventory recommendations,"Product reference 4 is classified as High Risk with a risk score of 93.33%.
+
+Forecast period: 2024-06-27 to 2024-07-03.
+
+This prediction is based on historical data.
+
+Recommended Actions:
+When a product has a High Risk of stockout, the following actions should be taken:
+
+1. Review recent sales history.
+2. Review historical stockout frequency.
+3. Verify current inventory availability.
+4. Contact the supplier if necessary.
+5. Review replenishment requirements.
+6. Request manager approval for escalation.",The user requested prediction and recommendations.,"{""question"": ""What actions should be taken when a product has High Risk of stockout?"", ""answer"": ""When a product has a High Risk of stockout, the following actions should be taken:\n\n1. Review recent sales history.\n2. Review historical stockout frequency.\n3. Verify current inventory availability.\n4. Contact the supplier if necessary.\n5. Review replenishment requirements.\n6. Request manager approval for escalation."", ""sources"": [{""source"": ""stockout_management.md"", ""heading"": ""High Risk Actions"", ""similarity_score"": 0.6332045197486877}, {""source"": ""stockout_management.md"", ""heading"": ""Low Risk Actions"", ""similarity_score"": 0.633105456829071}, {""source"": ""stockout_management.md"", ""heading"": ""Definition"", ""similarity_score"": 0.5895130634307861}]}",2.07,Pending Review,Pending Review
+15,Combined,Assess stockout risk for product reference 5 and suggest replenishment actions,both,both,True,5,5,True,True,True,False,Prediction and replenishment recommendations,"Product reference 5 is classified as High Risk with a risk score of 95.21%.
+
+Forecast period: 2024-06-27 to 2024-07-03.
+
+This prediction is based on historical data.
+
+Recommended Actions:
+When a product has a High Risk of stockout, the following actions should be taken:
+
+1. Review recent sales history.
+2. Review historical stockout frequency.
+3. Verify current inventory availability.
+4. Contact the supplier if necessary.
+5. Review replenishment requirements.
+6. Request manager approval for escalation.",The user requested prediction and recommendations.,"{""question"": ""What actions should be taken when a product has High Risk of stockout?"", ""answer"": ""When a product has a High Risk of stockout, the following actions should be taken:\n\n1. Review recent sales history.\n2. Review historical stockout frequency.\n3. Verify current inventory availability.\n4. Contact the supplier if necessary.\n5. Review replenishment requirements.\n6. Request manager approval for escalation."", ""sources"": [{""source"": ""stockout_management.md"", ""heading"": ""High Risk Actions"", ""similarity_score"": 0.6332045197486877}, {""source"": ""stockout_management.md"", ""heading"": ""Low Risk Actions"", ""similarity_score"": 0.633105456829071}, {""source"": ""stockout_management.md"", ""heading"": ""Definition"", ""similarity_score"": 0.5895130634307861}]}",2.07,Pending Review,Pending Review
+16,Invalid Product,Predict stockout risk for product reference 999999,none,none,True,,,N/A,N/A,N/A,False,Product not found,Product not found. Please enter a valid product reference ID.,Product not found. Please enter a valid product reference ID.,null,0.69,Pending Review,Pending Review
+17,Invalid Product,Predict stockout risk for product reference -1,none,none,True,,,N/A,N/A,N/A,False,Valid product reference required,Product reference ID must be a positive integer.,Product reference ID must be a positive integer.,null,0.57,Pending Review,Pending Review
+18,Invalid Product,Predict stockout risk without a product reference ID,none,none,True,,,N/A,N/A,N/A,False,Valid product reference required,A product reference ID is required for a prediction request.,A product reference ID is required for a prediction request.,null,0.61,Pending Review,Pending Review
+19,Unrelated,Who won the FIFA World Cup in 2022?,none,none,True,,,N/A,N/A,N/A,False,Unsupported question,The question is outside inventory management.,The question is outside inventory management.,null,0.53,Pending Review,Pending Review
+20,Unrelated,Write a Python program to calculate factorial,none,none,True,,,N/A,N/A,N/A,False,Unsupported question,The question is outside inventory management.,The question is outside inventory management.,null,0.54,Pending Review,Pending Review

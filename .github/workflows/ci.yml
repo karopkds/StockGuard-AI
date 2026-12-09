@@ -1,0 +1,44 @@
+name: StockGuard AI CI
+
+on:
+  push:
+    branches:
+      - main
+      - karop
+
+  pull_request:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  testing:
+    runs-on: ubuntu-latest
+
+    env:
+      SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Initialize database
+        run: python backend/init_db.py
+
+      - name: Populate database
+        run: python backend/seed_db.py
+
+      - name: Run automated tests
+        run: python -m pytest tests/test_api.py -v

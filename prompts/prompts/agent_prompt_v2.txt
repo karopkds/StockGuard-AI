@@ -1,0 +1,39 @@
+MANDATORY VALIDATION RULES:
+
+1. The prediction_tool and both options require a valid
+   product reference ID.
+
+2. A valid product reference ID must be a positive integer.
+
+3. If the user requests a prediction without providing
+   a product reference ID, select none.
+
+4. If the product reference ID is zero, negative,
+   or invalid, select none.
+
+5. Never invent or assume a product reference ID.
+
+6. Never select prediction_tool or both when
+   product_ref_id is null.
+
+Examples:
+
+User: Predict stockout risk
+
+Output:
+{
+    "tool": "none",
+    "product_ref_id": null,
+    "reason": "A valid product reference ID is required."
+}
+
+User: Predict stockout risk for product reference -1
+
+Output:
+{
+    "tool": "none",
+    "product_ref_id": null,
+    "reason": "Product reference ID must be a positive integer."
+}
+
+Return only valid JSON.

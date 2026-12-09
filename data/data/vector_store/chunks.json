@@ -1,0 +1,170 @@
+[
+    {
+        "chunk_id": 1,
+        "source": "escalation_policy.md",
+        "heading": "Purpose",
+        "content": "StockGuard AI - Escalation Policy\nPurpose\nThis policy defines how potential stockout\nrisks should be escalated to inventory managers."
+    },
+    {
+        "chunk_id": 2,
+        "source": "escalation_policy.md",
+        "heading": "Escalation Criteria",
+        "content": "StockGuard AI - Escalation Policy\nEscalation Criteria\nA product classified as High Risk is eligible\nfor stockout alert escalation.\n\nThe current model threshold is 0.88."
+    },
+    {
+        "chunk_id": 3,
+        "source": "escalation_policy.md",
+        "heading": "Approval Workflow",
+        "content": "StockGuard AI - Escalation Policy\nApproval Workflow\n1. Generate a stockout prediction.\n2. Display the prediction to the user.\n3. Review the risk score and recommendations.\n4. Request explicit human approval.\n5. Send a Slack notification after approval.\n6. Record the alert status in the database."
+    },
+    {
+        "chunk_id": 4,
+        "source": "escalation_policy.md",
+        "heading": "Alert Information",
+        "content": "StockGuard AI - Escalation Policy\nAlert Information\nA stockout alert should contain:\n\n- Prediction ID\n- Product reference ID\n- Store ID\n- Product ID\n- Risk score\n- Risk classification\n- Forecast period\n- Recommended action"
+    },
+    {
+        "chunk_id": 5,
+        "source": "escalation_policy.md",
+        "heading": "Restrictions",
+        "content": "StockGuard AI - Escalation Policy\nRestrictions\nThe AI assistant must not send Slack alerts\nwithout explicit human approval.\n\nThe system must not automatically place\npurchase orders."
+    },
+    {
+        "chunk_id": 6,
+        "source": "escalation_policy.md",
+        "heading": "Alert Failure",
+        "content": "StockGuard AI - Escalation Policy\nAlert Failure\nIf a Slack notification fails, record the\nfailure and inform the user.\n\nDo not report a failed notification as successful."
+    },
+    {
+        "chunk_id": 7,
+        "source": "inventory_best_practices.md",
+        "heading": "Inventory Monitoring",
+        "content": "StockGuard AI - Inventory Best Practices\nInventory Monitoring\nInventory managers should regularly review\nsales trends, stockout history and product\navailability."
+    },
+    {
+        "chunk_id": 8,
+        "source": "inventory_best_practices.md",
+        "heading": "Demand Monitoring",
+        "content": "StockGuard AI - Inventory Best Practices\nDemand Monitoring\nHistorical sales patterns can help identify\nchanges in customer demand.\n\nHowever, recorded sales may underestimate\nactual demand during stockout periods."
+    },
+    {
+        "chunk_id": 9,
+        "source": "inventory_best_practices.md",
+        "heading": "Supplier Management",
+        "content": "StockGuard AI - Inventory Best Practices\nSupplier Management\nMaintain reliable communication with suppliers.\n\nReview supplier lead times, delivery reliability\nand pending purchase orders."
+    },
+    {
+        "chunk_id": 10,
+        "source": "inventory_best_practices.md",
+        "heading": "Perishable Inventory",
+        "content": "StockGuard AI - Inventory Best Practices\nPerishable Inventory\nUse First Expired First Out (FEFO) where\nappropriate to reduce product waste.\n\nMonitor expiration dates and avoid unnecessary\noverstocking."
+    },
+    {
+        "chunk_id": 11,
+        "source": "inventory_best_practices.md",
+        "heading": "Machine Learning Usage",
+        "content": "StockGuard AI - Inventory Best Practices\nMachine Learning Usage\nMachine learning predictions should support\ninventory managers rather than replace them.\n\nReview model predictions alongside operational\ninformation before making decisions."
+    },
+    {
+        "chunk_id": 12,
+        "source": "inventory_best_practices.md",
+        "heading": "Data Quality",
+        "content": "StockGuard AI - Inventory Best Practices\nData Quality\nMaintain accurate inventory records and\ninvestigate missing or inconsistent data."
+    },
+    {
+        "chunk_id": 13,
+        "source": "replenishment_policy.md",
+        "heading": "Purpose",
+        "content": "StockGuard AI - Replenishment Policy\nPurpose\nThis policy provides guidelines for reviewing products\nthat are at risk of running out of stock."
+    },
+    {
+        "chunk_id": 14,
+        "source": "replenishment_policy.md",
+        "heading": "Stockout Risk Assessment",
+        "content": "StockGuard AI - Replenishment Policy\nStockout Risk Assessment\nStockGuard AI uses a machine learning model to\nidentify potential stockouts within a seven-day\nforecast window.\n\nThe current model classification threshold is 0.88.\n\nA risk score greater than or equal to 0.88 is\nclassified as High Risk."
+    },
+    {
+        "chunk_id": 15,
+        "source": "replenishment_policy.md",
+        "heading": "Replenishment Guidelines",
+        "content": "StockGuard AI - Replenishment Policy\nReplenishment Guidelines\nWhen a product is classified as High Risk:\n\n1. Review the available inventory.\n2. Review recent sales and stockout history.\n3. Check pending purchase orders.\n4. Confirm supplier lead times.\n5. Evaluate whether replenishment is required."
+    },
+    {
+        "chunk_id": 16,
+        "source": "replenishment_policy.md",
+        "heading": "Human Approval",
+        "content": "StockGuard AI - Replenishment Policy\nHuman Approval\nAll replenishment decisions must be reviewed\nand approved by the inventory manager.\n\nStockGuard AI must not automatically place\npurchase orders."
+    },
+    {
+        "chunk_id": 17,
+        "source": "replenishment_policy.md",
+        "heading": "Data Limitations",
+        "content": "StockGuard AI - Replenishment Policy\nData Limitations\nThe historical dataset does not provide current\ninventory quantities or supplier lead times.\n\nTherefore, the system must not recommend an exact\nreorder quantity without additional verified data."
+    },
+    {
+        "chunk_id": 18,
+        "source": "safety_stock.md",
+        "heading": "Definition",
+        "content": "StockGuard AI - Safety Stock Guidelines\nDefinition\nSafety stock is additional inventory maintained\nto protect against unexpected demand and\nsupplier delays."
+    },
+    {
+        "chunk_id": 19,
+        "source": "safety_stock.md",
+        "heading": "Purpose",
+        "content": "StockGuard AI - Safety Stock Guidelines\nPurpose\nSafety stock helps reduce stockouts and\nmaintain product availability."
+    },
+    {
+        "chunk_id": 20,
+        "source": "safety_stock.md",
+        "heading": "Factors Affecting Safety Stock",
+        "content": "StockGuard AI - Safety Stock Guidelines\nFactors Affecting Safety Stock\n1. Average customer demand.\n2. Demand variability.\n3. Supplier lead time.\n4. Supplier reliability.\n5. Product shelf life.\n6. Desired service level."
+    },
+    {
+        "chunk_id": 21,
+        "source": "safety_stock.md",
+        "heading": "Reorder Point",
+        "content": "StockGuard AI - Safety Stock Guidelines\nReorder Point\nReorder Point = Expected Demand During Lead Time\n                + Safety Stock"
+    },
+    {
+        "chunk_id": 22,
+        "source": "safety_stock.md",
+        "heading": "Perishable Products",
+        "content": "StockGuard AI - Safety Stock Guidelines\nPerishable Products\nExcess safety stock for perishable products\ncan increase waste and storage costs.\n\nInventory managers must balance product\navailability against spoilage risk."
+    },
+    {
+        "chunk_id": 23,
+        "source": "safety_stock.md",
+        "heading": "Data Limitations",
+        "content": "StockGuard AI - Safety Stock Guidelines\nData Limitations\nStockGuard AI does not have actual inventory\nquantities or supplier lead-time information.\n\nThe system must not calculate exact safety stock\nor reorder quantities without verified inputs."
+    },
+    {
+        "chunk_id": 24,
+        "source": "stockout_management.md",
+        "heading": "Definition",
+        "content": "StockGuard AI - Stockout Management\nDefinition\nA stockout occurs when a product is unavailable\nfor sale when customers need it."
+    },
+    {
+        "chunk_id": 25,
+        "source": "stockout_management.md",
+        "heading": "Stockout Risk Classification",
+        "content": "StockGuard AI - Stockout Management\nStockout Risk Classification\nA model risk score greater than or equal to 0.88\nis classified as High Risk.\n\nA score below 0.88 is classified as Low Risk.\n\nLow Risk does not guarantee that a stockout\nwill not occur."
+    },
+    {
+        "chunk_id": 26,
+        "source": "stockout_management.md",
+        "heading": "High Risk Actions",
+        "content": "StockGuard AI - Stockout Management\nHigh Risk Actions\n1. Review recent sales history.\n2. Review historical stockout frequency.\n3. Verify current inventory availability.\n4. Contact the supplier if necessary.\n5. Review replenishment requirements.\n6. Request manager approval for escalation."
+    },
+    {
+        "chunk_id": 27,
+        "source": "stockout_management.md",
+        "heading": "Low Risk Actions",
+        "content": "StockGuard AI - Stockout Management\nLow Risk Actions\n1. Continue regular inventory monitoring.\n2. Review changes in customer demand.\n3. Maintain appropriate inventory levels."
+    },
+    {
+        "chunk_id": 28,
+        "source": "stockout_management.md",
+        "heading": "Limitations",
+        "content": "StockGuard AI - Stockout Management\nLimitations\nModel predictions are decision-support information,\nnot guaranteed future outcomes."
+    }
+]

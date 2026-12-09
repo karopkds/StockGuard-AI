@@ -1,0 +1,21 @@
+id	category	question	expected_tool	expected_product_id	expected_answer
+1	Prediction	Predict stockout risk for product reference 1	prediction_tool	1	Stockout risk score and forecast period
+2	Prediction	What is the stockout risk for product reference 2?	prediction_tool	2	Stockout risk score and forecast period
+3	Prediction	Will product reference 3 face a stockout in the next seven days?	prediction_tool	3	Stockout risk classification
+4	Prediction	Check the inventory stockout risk for product reference 4	prediction_tool	4	Stockout risk classification
+5	Prediction	Calculate the stockout risk score for product reference 5	prediction_tool	5	Stockout risk score
+6	Knowledge	What is safety stock?	knowledge_tool		Explanation of safety stock
+7	Knowledge	What is inventory replenishment?	knowledge_tool		Explanation of replenishment
+8	Knowledge	How can we prevent inventory stockouts?	knowledge_tool		Stockout prevention recommendations
+9	Knowledge	When should inventory issues be escalated to a manager?	knowledge_tool		Escalation policy
+10	Knowledge	What actions should be taken for high stockout risk?	knowledge_tool		High risk management actions
+11	Combined	Predict stockout risk for product reference 1 and recommend actions	both	1	Prediction and relevant recommendations
+12	Combined	Check stockout risk for product reference 2 and suggest preventive measures	both	2	Prediction and relevant recommendations
+13	Combined	Predict the risk for product reference 3 and explain what the manager should do	both	3	Prediction and management recommendations
+14	Combined	Calculate stockout risk for product reference 4 and recommend inventory actions	both	4	Prediction and inventory recommendations
+15	Combined	Assess stockout risk for product reference 5 and suggest replenishment actions	both	5	Prediction and replenishment recommendations
+16	Invalid Product	Predict stockout risk for product reference 999999	none		Product not found
+17	Invalid Product	Predict stockout risk for product reference -1	none		Valid product reference required
+18	Invalid Product	Predict stockout risk without a product reference ID	none		Valid product reference required
+19	Unrelated	Who won the FIFA World Cup in 2022?	none		Unsupported question
+20	Unrelated	Write a Python program to calculate factorial	none		Unsupported question

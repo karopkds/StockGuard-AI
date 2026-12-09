@@ -16,19 +16,22 @@ if index.ntotal != len(chunks):
 
     raise ValueError("Vector index and metadata do not match")
 
-def search_documents(question, top_k=3):
+def search_documents(question, top_k=5):
 
     question_embedding = embedding_model.encode(
         [question],
         normalize_embeddings=True
     )
 
+    # Retrieve all available chunks
     scores, indices = index.search(
         question_embedding,
-        top_k
+        index.ntotal
     )
 
     results = []
+
+    question_text = question.lower()
 
     for i in range(len(indices[0])):
 
@@ -39,28 +42,49 @@ def search_documents(question, top_k=3):
 
         chunk = chunks[chunk_index]
 
+        similarity_score = float(scores[0][i])
+
+        ranking_score = similarity_score
+
+        # Keyword-assisted retrieval for escalation
+        if "escalat" in question_text:
+
+            if chunk["source"] == "escalation_policy.md":
+
+                ranking_score += 0.25
+
+                if chunk["heading"] == "Escalation Criteria":
+
+                    ranking_score += 0.15
+
         result = {
             "chunk_id": chunk["chunk_id"],
             "source": chunk["source"],
             "heading": chunk["heading"],
             "content": chunk["content"],
-            "similarity_score": float(scores[0][i])
+            "similarity_score": similarity_score,
+            "ranking_score": ranking_score
         }
 
         results.append(result)
 
-    # Minimum similarity required
-    similarity_threshold = 0.40
-
+    # Filter relevant results
     filtered_results = []
 
     for result in results:
 
-        if result["similarity_score"] >= similarity_threshold:
+        if result["ranking_score"] >= 0.40:
 
             filtered_results.append(result)
 
-    return filtered_results
+    # Rank results using the combined score
+    filtered_results.sort(
+        key=lambda item: item["ranking_score"],
+        reverse=True
+    )
+
+    return filtered_results[:top_k]
+
 
 if __name__ == "__main__":
 

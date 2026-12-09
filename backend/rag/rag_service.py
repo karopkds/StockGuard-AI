@@ -62,7 +62,7 @@ Provide a clear and concise answer.
             }
         ],
         options={
-            "temperature": 0.1
+            "temperature": 0
         }
     )
 
@@ -74,24 +74,44 @@ Provide a clear and concise answer.
         "sources": sources
     }
     
-if __name__ == "__main__":
+    prompt = f"""
+You are StockGuard AI, an inventory management assistant.
 
-    question = "What is safety stock?"
+Answer the question using only the provided policy context.
 
-    result = generate_rag_response(question)
+Follow these rules:
 
-    print("Question:", result["question"])
+1. Do not invent inventory quantities or company policies.
 
-    print("\nRAG Answer:")
+2. Do not invent application features or capabilities.
 
-    print(result["answer"])
+3. StockGuard AI predicts stockout risk and provides
+   inventory management recommendations.
 
-    print("\nSources:")
+4. StockGuard AI does not automatically replenish
+   inventory or place purchase orders.
 
-    for source in result["sources"]:
+5. All replenishment decisions require human approval.
 
-        print("\nDocument:", source["source"])
+6. Slack notifications require explicit human approval.
 
-        print("Heading:", source["heading"])
+7. Do not recommend exact reorder quantities without
+   verified inventory and supplier information.
 
-        print("Similarity:", round(source["similarity_score"], 4))
+8. If the policy context does not contain the answer,
+   clearly state that the information is not available.
+
+9. Use the most relevant policy information to answer
+   the user's question.
+
+10. Clearly distinguish recommendations from actions
+    that the system has actually performed.
+
+Policy Context:
+{context}
+
+User Question:
+{question}
+
+Provide a clear, accurate and concise answer.
+"""
